@@ -15,9 +15,9 @@ remains future work.
 
 | State | Count |
 |-------|-------|
-| claimed | 139 |
+| claimed | 140 |
 | implemented | 17 |
-| documented | 458 |
+| documented | 457 |
 | deferred | 7 |
 | unimplemented | 12 |
 
@@ -76,7 +76,7 @@ remains future work.
 | opc_cu_2516 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_HASORDEREDCOMPONENT | full | test_profile_surface |
 | opc_cu_2517 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_DEPRECATED_INFORMATION | full | test_profile_surface |
 | opc_cu_2518 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_IMAGE_DATATYPES | full | test_profile_surface |
-| opc_cu_2536 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER | full | test_profile_surface |
+| opc_cu_2536 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER | full | test_profile_surface |
 | opc_cu_2928 | conformance_unit | documented |  | MUC_OPCUA_CU_MONITORED_ITEMS_DEADBAND_FILTER | embedded, standard, full | test_profile_surface |
 | opc_cu_2940 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_GETMONITOREDITEMS_METHOD | embedded, standard, full | test_profile_surface |
 | opc_cu_2963 | conformance_unit | documented |  | MUC_OPCUA_CU_MONITOR_BASIC | micro, embedded, standard, full | test_profile_surface |

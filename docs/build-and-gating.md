@@ -483,6 +483,7 @@ to refresh.
 | MUC_OPCUA_CU_BASE_INFO_DECIMALSTRING | opc_cu_2482 | claimed |  |  |  |  | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
 | MUC_OPCUA_CU_BASE_INFO_BITFIELDMASKDATATYPE | opc_cu_2484 | claimed |  |  |  |  | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
 | MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR | opc_cu_2485 | claimed |  |  |  |  | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
+| MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER | opc_cu_2536 | claimed |  |  |  |  | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
 | MUC_OPCUA_CU_BASE_INFO_BASE_TYPES | opc_cu_3188 | claimed |  |  | ✅ | ✅ | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER, MUC_OPCUA_CU_BASE_INFO_DATATYPES |
 | MUC_OPCUA_CU_BASE_INFO_SERVERTYPE | opc_cu_3189 | claimed |  |  | ✅ | ✅ | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
 | MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE | opc_cu_3214 | claimed |  |  |  |  | ✅ | MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER |
@@ -667,7 +668,6 @@ The following OPC items are tracked in the manifest but are NOT implemented. The
 | opc_cu_2516 |  | documented | Standard OPC UA defining type/reference automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required. |
 | opc_cu_2517 |  | documented | Standard OPC UA defining type/reference automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required. |
 | opc_cu_2518 |  | documented | Standard OPC UA DataType automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required. |
-| opc_cu_2536 |  | documented | Exposes the ContentFilter DataType and its encoding Objects and all its supertypes in the AddressSpace |
 | opc_cu_2928 |  | documented | Supports an absolute Deadband filter as a DataChangeFilter for numeric data types. |
 | opc_cu_2940 |  | documented | The Server supports obtaining subscription information via GetMonitoredItems Method on the Server object. |
 | opc_cu_2963 |  | documented | Support the following MonitoredItem Services: CreateMonitoredItems, ModifyMonitoredItems, DeleteMonitoredItems and SetMonitoringMode. |

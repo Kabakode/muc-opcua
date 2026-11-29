@@ -201,6 +201,10 @@ void test_claimed_cu_nodes_present_when_enabled(void) {
     TEST_ASSERT_NOT_NULL(base_find(884)); /* Range */
     TEST_ASSERT_NOT_NULL(base_find(886)); /* Default Binary */
 #endif
+#if defined(MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER) && MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
+    TEST_ASSERT_NOT_NULL(base_find(586)); /* ContentFilter */
+    TEST_ASSERT_NOT_NULL(base_find(588)); /* Default Binary */
+#endif
 #if defined(MUC_OPCUA_CU_BASE_INFO_OPTIONSET) && MUC_OPCUA_CU_BASE_INFO_OPTIONSET
     TEST_ASSERT_NOT_NULL(base_find(11487)); /* OptionSetType */
 #endif

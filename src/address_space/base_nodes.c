@@ -73,7 +73,7 @@ static const opcua_byte_t s_str_DefaultInstanceBrowseName[] = "DefaultInstanceBr
 #if MUC_OPCUA_CU_BASE_INFO_LOCALTIME || defined(MUC_OPCUA_CU_BASE_INFO_CURRENCY) ||                                    \
     MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE || MUC_OPCUA_CU_BASE_INFO_BASE_TYPES || MUC_OPCUA_CU_BASE_INFO_SERVERTYPE ||  \
     defined(MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR) || defined(MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER) ||                 \
-    defined(MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE) ||                                                                  \
+    defined(MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE) || defined(MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER) ||                 \
     (MUC_OPCUA_CU_USER_TOKEN_JWT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION)
 static const opcua_byte_t s_str_Default_Binary[] = "Default Binary";
 #endif
@@ -248,6 +248,7 @@ static const opcua_byte_t s_str_RationalNumberType[] = "RationalNumberType";
 static const opcua_byte_t s_str_Numerator[] = "Numerator";
 static const opcua_byte_t s_str_Denominator[] = "Denominator";
 static const opcua_byte_t s_str_Range[] = "Range";
+static const opcua_byte_t s_str_ContentFilter[] = "ContentFilter";
 static const opcua_byte_t s_str_Argument[] = "Argument";
 static const opcua_byte_t s_str_HasEncoding[] = "HasEncoding";
 static const opcua_byte_t s_str_DataTypeEncodingType[] = "DataTypeEncodingType";
@@ -679,6 +680,9 @@ static const mu_reference_t s_type_folder_data_refs[] = {
 #ifdef MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE}}, true},
 #endif
+#ifdef MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
+    {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_CONTENTFILTER}}, true},
+#endif
     {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {61}}, true}};
 
 static const mu_reference_t s_type_folder_reference_refs[] = {
@@ -974,6 +978,11 @@ static const mu_reference_t s_structure_refs[] = {
 #if MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
     {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE}}, true}, /* Structure -> Range (CU 3214) */
 #endif
+#if MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
+    {{0, MU_NODEID_NUMERIC, {45}},
+     {0, MU_NODEID_NUMERIC, {MU_NODEID_CONTENTFILTER}},
+     true}, /* Structure -> ContentFilter (CU 2536) */
+#endif
 #if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
     {{0, MU_NODEID_NUMERIC, {45}},
      {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}},
@@ -1004,6 +1013,10 @@ static const mu_reference_t s_rational_number_prop_refs[] = {
 #if MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
 static const mu_reference_t s_range_refs[] = {
     {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE_DEFAULT_BINARY}}, true}};
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
+static const mu_reference_t s_content_filter_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_CONTENTFILTER_DEFAULT_BINARY}}, true}};
 #endif
 
 #ifdef MUC_OPCUA_CU_BASE_INFO_CURRENCY
@@ -3008,6 +3021,26 @@ static const mu_node_t s_base_nodes[] = {
      NULL,
      .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
     {{0, MU_NODEID_NUMERIC, {346}},
+     MU_NODECLASS_OBJECT,
+     {14, s_str_Default_Binary},
+     {14, s_str_Default_Binary},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
+    /* OPC-10000-7 CU 2536: ContentFilter (586), subtype of Structure (22), with
+       its Default Binary encoding Object (588). Sorted between 346 and 851. */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_CONTENTFILTER}},
+     MU_NODECLASS_DATATYPE,
+     {13, s_str_ContentFilter},
+     {13, s_str_ContentFilter},
+     s_content_filter_refs,
+     sizeof(s_content_filter_refs) / sizeof(s_content_filter_refs[0]),
+     NULL,
+     .type_definition = {0}},
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_CONTENTFILTER_DEFAULT_BINARY}},
      MU_NODECLASS_OBJECT,
      {14, s_str_Default_Binary},
      {14, s_str_Default_Binary},
