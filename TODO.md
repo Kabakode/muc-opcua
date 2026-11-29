@@ -26,6 +26,7 @@
 | Constitution v1.0.3 | Principle VIII — CU-Level Kconfig Gating | Every CU gets its own Kconfig symbol, `#ifdef` gating, no invented middlemen |
 | C-2481/C-2482 | NormalizedString (12877) + DecimalString (12878) DataType nodes under their CU guards | Symbols renamed `OPC_CU_2481/2482` → `MUC_OPCUA_CU_BASE_INFO_NORMALIZEDSTRING`/`_DECIMALSTRING` (family convention); nodes added in sorted slots after 12874; String HasSubtype + DataTypes-folder refs moved to the CU guards; `test_type_system` asserts nodes + refs. |
 | C-2485 | KeyValuePair DataType node (14533) + Default Binary encoding Object (14846) under `MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR` | Sorted slot between 12910 and 15017; Structure HasSubtype + DataTypes-folder refs + HasEncoding ref to 14846; `test_profile_surface` asserts both nodes. |
+| C-2423 | RationalNumber CU: RationalNumberType (17709) + Numerator/Denominator properties (17712/17713) + RationalNumber DataType (18806) + Default Binary (18815) under `MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER` | Symbol renamed `OPC_CU_2423`; nodes in sorted slots after 17708 and after 18073; BaseObjectType/ObjectTypes-folder/Structure/DataTypes-folder refs; `test_type_system` asserts nodes + refs. |
 
 ## State
 

@@ -72,7 +72,7 @@ static const opcua_byte_t s_str_DefaultInstanceBrowseName[] = "DefaultInstanceBr
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_LOCALTIME || defined(MUC_OPCUA_CU_BASE_INFO_CURRENCY) ||                                    \
     MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE || MUC_OPCUA_CU_BASE_INFO_BASE_TYPES || MUC_OPCUA_CU_BASE_INFO_SERVERTYPE ||  \
-    defined(MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR) ||                                                                    \
+    defined(MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR) || defined(MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER) ||                 \
     (MUC_OPCUA_CU_USER_TOKEN_JWT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION)
 static const opcua_byte_t s_str_Default_Binary[] = "Default Binary";
 #endif
@@ -243,6 +243,9 @@ static const opcua_byte_t s_str_DecimalString[] = "DecimalString";
 static const opcua_byte_t s_str_BitFieldMaskDataType[] = "BitFieldMaskDataType";
 static const opcua_byte_t s_str_RationalNumber[] = "RationalNumber";
 static const opcua_byte_t s_str_KeyValuePair[] = "KeyValuePair";
+static const opcua_byte_t s_str_RationalNumberType[] = "RationalNumberType";
+static const opcua_byte_t s_str_Numerator[] = "Numerator";
+static const opcua_byte_t s_str_Denominator[] = "Denominator";
 static const opcua_byte_t s_str_Argument[] = "Argument";
 static const opcua_byte_t s_str_HasEncoding[] = "HasEncoding";
 static const opcua_byte_t s_str_DataTypeEncodingType[] = "DataTypeEncodingType";
@@ -627,6 +630,9 @@ static const mu_reference_t s_types_refs[] = {{{0, MU_NODEID_NUMERIC, {35}}, {0,
 
 static const mu_reference_t s_type_folder_object_refs[] = {
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {58}}, true},
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE}}, true},
+#endif
 #if MUC_OPCUA_CU_ADDRESS_SPACE_INTERFACES
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {17602}}, true},
 #endif
@@ -664,6 +670,9 @@ static const mu_reference_t s_type_folder_data_refs[] = {
 #endif
 #ifdef MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}}, true},
+#endif
+#ifdef MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER}}, true},
 #endif
     {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {61}}, true}};
 
@@ -952,8 +961,10 @@ static const mu_reference_t s_structure_refs[] = {
 #if MUC_OPCUA_CU_USER_TOKEN_JWT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
     {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {23744}}, true},
 #endif
-#if MUC_OPCUA_CU_BASE_INFO_DATATYPES
-    {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {18806}}, true}, /* Structure -> RationalNumber */
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    {{0, MU_NODEID_NUMERIC, {45}},
+     {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER}},
+     true}, /* Structure -> RationalNumber (CU 2423) */
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
     {{0, MU_NODEID_NUMERIC, {45}},
@@ -970,6 +981,17 @@ static const mu_reference_t s_time_zone_data_type_refs[] = {
 #if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
 static const mu_reference_t s_key_value_pair_refs[] = {
     {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR_DEFAULT_BINARY}}, true}};
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+static const mu_reference_t s_rational_number_type_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {58}}, false},
+    {{0, MU_NODEID_NUMERIC, {46}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE_NUMERATOR}}, true},
+    {{0, MU_NODEID_NUMERIC, {46}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE_DENOMINATOR}}, true}};
+static const mu_reference_t s_rational_number_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER_DEFAULT_BINARY}}, true}};
+static const mu_reference_t s_rational_number_prop_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {37}}, {0, MU_NODEID_NUMERIC, {78}}, true},  /* HasModellingRule -> Mandatory */
+    {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {68}}, true}}; /* HasTypeDefinition -> PropertyType */
 #endif
 
 #ifdef MUC_OPCUA_CU_BASE_INFO_CURRENCY
@@ -990,6 +1012,11 @@ static const mu_reference_t s_base_object_type_refs[] = {
 #endif
 #if MUC_OPCUA_CU_ADDRESS_SPACE_INTERFACES
     {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {17602}}, true},
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    {{0, MU_NODEID_NUMERIC, {45}},
+     {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE}},
+     true}, /* HasSubtype -> RationalNumberType (CU 2423) */
 #endif
     {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {2004}}, true}
 #if MUC_OPCUA_CU_BASE_INFO_SERVERTYPE
@@ -7395,6 +7422,39 @@ static const mu_node_t s_base_nodes[] = {
      NULL,
      .type_definition = {0, MU_NODEID_NUMERIC, {61}}},
 #endif
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    /* OPC-10000-7 CU 2423: RationalNumberType (17709), subtype of BaseObjectType
+       (58), with Mandatory Properties Numerator (17712, Int32) and Denominator
+       (17713, UInt32). Sorted after InterfaceTypes(17708), before 17852. */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE}},
+     MU_NODECLASS_OBJECTTYPE,
+     {18, s_str_RationalNumberType},
+     {18, s_str_RationalNumberType},
+     s_rational_number_type_refs,
+     sizeof(s_rational_number_type_refs) / sizeof(s_rational_number_type_refs[0]),
+     NULL,
+     .type_definition = {0}},
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE_NUMERATOR}},
+     MU_NODECLASS_VARIABLE,
+     {9, s_str_Numerator},
+     {9, s_str_Numerator},
+     s_rational_number_prop_refs,
+     sizeof(s_rational_number_prop_refs) / sizeof(s_rational_number_prop_refs[0]),
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {68}},
+     .value_rank = -1,
+     .data_type = 6}, /* Int32 */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBERTYPE_DENOMINATOR}},
+     MU_NODECLASS_VARIABLE,
+     {11, s_str_Denominator},
+     {11, s_str_Denominator},
+     s_rational_number_prop_refs,
+     sizeof(s_rational_number_prop_refs) / sizeof(s_rational_number_prop_refs[0]),
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {68}},
+     .value_rank = -1,
+     .data_type = 7}, /* UInt32 */
+#endif
 #if MUC_OPCUA_CU_AUTHORIZATION_SERVICE_CONFIGURATION_SERVER && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
     {{0, MU_NODEID_NUMERIC, {17852}},
      MU_NODECLASS_OBJECTTYPE,
@@ -7435,6 +7495,27 @@ static const mu_node_t s_base_nodes[] = {
      .type_definition = {0, MU_NODEID_NUMERIC, {68}},
      .value_rank = -1,
      .data_type = 12},
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    /* OPC-10000-5 §12.22, OPC-10000-7 CU 2423: RationalNumber (18806), subtype of
+       Structure (22), with its Default Binary encoding Object (18815). Sorted
+       between IssuerEndpointUrl(18073) and CurrentRoleIds(19303). */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER}},
+     MU_NODECLASS_DATATYPE,
+     {14, s_str_RationalNumber},
+     {14, s_str_RationalNumber},
+     s_rational_number_refs,
+     sizeof(s_rational_number_refs) / sizeof(s_rational_number_refs[0]),
+     NULL,
+     .type_definition = {0}},
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER_DEFAULT_BINARY}},
+     MU_NODECLASS_OBJECT,
+     {14, s_str_Default_Binary},
+     {14, s_str_Default_Binary},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_SERVERTYPE && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
     {{0, MU_NODEID_NUMERIC, {19303}},

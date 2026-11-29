@@ -15,9 +15,9 @@ remains future work.
 
 | State | Count |
 |-------|-------|
-| claimed | 137 |
+| claimed | 138 |
 | implemented | 17 |
-| documented | 460 |
+| documented | 459 |
 | deferred | 7 |
 | unimplemented | 12 |
 
@@ -61,7 +61,7 @@ remains future work.
 | opc_facet_1696 | facet | implemented | OPC-10000-7 §4.2 | MUC_OPCUA_FACET_USER_TOKEN_X509_CERTIFICATE_SERVER | standard, full | — |
 | opc_facet_2250 | facet | implemented | OPC-10000-7 §4.2 | MUC_OPCUA_FACET_EMBEDDED_DATACHANGE_SUBSCRIPTION_2022_SERVER | micro, embedded, standard, full | — |
 | opc_cu_2231 | conformance_unit | documented |  | OPC_CU_2231 | embedded, standard, full | test_claim_map |
-| opc_cu_2423 | conformance_unit | documented |  | OPC_CU_2423 | full | test_type_system |
+| opc_cu_2423 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER | full | test_type_system |
 | opc_cu_2481 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_NORMALIZEDSTRING | full | test_type_system |
 | opc_cu_2482 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_DECIMALSTRING | full | test_type_system |
 | opc_cu_2483 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_DATE_DATATYPES | embedded, standard, full | test_type_system |

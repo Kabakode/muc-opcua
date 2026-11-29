@@ -33,6 +33,7 @@ Backing test column: comma-separated ctest names (as registered).
 | Address Space Interfaces |  | full | test_profile_surface |
 | Base Info Locations Object |  | full | test_profile_surface |
 | Base Info Currency |  | full | test_profile_surface |
+| Base Info Rational Number |  | full | test_type_system |
 | Base Info NormalizedString DataType |  | full | test_type_system |
 | Base Info DecimalString DataType |  | full | test_type_system |
 | Base Info BitFieldMaskDataType |  | full | test_profile_surface |

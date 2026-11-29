@@ -180,6 +180,24 @@ void test_normalized_decimal_string_datatypes(void) {
 }
 #endif
 
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+/* CU 2423: RationalNumberType ObjectType + its Mandatory Properties, and the
+   RationalNumber Structure DataType with its Default Binary encoding. */
+void test_rational_number_type_and_datatype(void) {
+    assert_node(17709u, MU_NODECLASS_OBJECTTYPE, "RationalNumberType");
+    assert_node(17712u, MU_NODECLASS_VARIABLE, "Numerator");
+    assert_node(17713u, MU_NODECLASS_VARIABLE, "Denominator");
+    assert_node(18806u, MU_NODECLASS_DATATYPE, "RationalNumber");
+    assert_node(18815u, MU_NODECLASS_OBJECT, "Default Binary");
+
+    TEST_ASSERT_TRUE(has_forward_ref(58u, 45u, 17709u));    /* BaseObjectType -> RationalNumberType */
+    TEST_ASSERT_TRUE(has_forward_ref(17709u, 46u, 17712u)); /* RationalNumberType -> Numerator */
+    TEST_ASSERT_TRUE(has_forward_ref(17709u, 46u, 17713u)); /* RationalNumberType -> Denominator */
+    TEST_ASSERT_TRUE(has_forward_ref(22u, 45u, 18806u));    /* Structure -> RationalNumber */
+    TEST_ASSERT_TRUE(has_forward_ref(18806u, 38u, 18815u)); /* RationalNumber -> Default Binary */
+}
+#endif
+
 #if MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE
 /* spec 080a: Argument DataType + its Encoding Objects and the shared encoding infra
    (CU 3641). */
@@ -975,6 +993,9 @@ int main(void) {
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_NORMALIZEDSTRING || MUC_OPCUA_CU_BASE_INFO_DECIMALSTRING
     RUN_TEST(test_normalized_decimal_string_datatypes);
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+    RUN_TEST(test_rational_number_type_and_datatype);
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE
     RUN_TEST(test_argument_datatype_and_encodings);
