@@ -192,6 +192,8 @@
 #define MU_NODEID_RATIONALNUMBERTYPE_DENOMINATOR 17713 /* RationalNumberType.Denominator Property */
 #define MU_NODEID_RATIONALNUMBER 18806                 /* RationalNumber DataType, OPC-10000-5 §12.22 */
 #define MU_NODEID_RATIONALNUMBER_DEFAULT_BINARY 18815  /* RationalNumber Default Binary encoding */
+#define MU_NODEID_RANGE 884                            /* Range DataType, OPC-10000-5 §12.2.4 */
+#define MU_NODEID_RANGE_DEFAULT_BINARY 886             /* Range Default Binary encoding */
 
 /* T002 lookup outcome (OPC-10000-5 via opc-ua-reference MCP, 2026-07).
  * The following instance-declaration / folder NodeIds are NOT numerically

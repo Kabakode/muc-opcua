@@ -15,9 +15,9 @@ remains future work.
 
 | State | Count |
 |-------|-------|
-| claimed | 138 |
+| claimed | 139 |
 | implemented | 17 |
-| documented | 459 |
+| documented | 458 |
 | deferred | 7 |
 | unimplemented | 12 |
 
@@ -86,7 +86,7 @@ remains future work.
 | opc_cu_3189 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_SERVERTYPE | embedded, standard, full | test_type_system |
 | opc_cu_3196 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_FIXED_SAMPLINGINTERVAL | full | test_profile_surface |
 | opc_cu_3207 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_OPTIONSET_DATATYPE | full | test_profile_surface |
-| opc_cu_3214 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE | full | test_profile_surface |
+| opc_cu_3214 | conformance_unit | claimed |  | MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE | full | test_profile_surface |
 | opc_cu_3532 | conformance_unit | documented |  | MUC_OPCUA_CU_MONITOR_QUEUEING | embedded, standard, full | test_profile_surface |
 | opc_cu_3544 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_RESENDDATA_METHOD | embedded, standard, full | test_profile_surface |
 | opc_cu_3547 | conformance_unit | documented |  | MUC_OPCUA_CU_BASE_INFO_UABINARY_FILE | full | test_profile_surface |
