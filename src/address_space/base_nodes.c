@@ -73,6 +73,7 @@ static const opcua_byte_t s_str_DefaultInstanceBrowseName[] = "DefaultInstanceBr
 #if MUC_OPCUA_CU_BASE_INFO_LOCALTIME || defined(MUC_OPCUA_CU_BASE_INFO_CURRENCY) ||                                    \
     MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE || MUC_OPCUA_CU_BASE_INFO_BASE_TYPES || MUC_OPCUA_CU_BASE_INFO_SERVERTYPE ||  \
     defined(MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR) || defined(MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER) ||                 \
+    defined(MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE) ||                                                                  \
     (MUC_OPCUA_CU_USER_TOKEN_JWT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION)
 static const opcua_byte_t s_str_Default_Binary[] = "Default Binary";
 #endif
@@ -246,6 +247,7 @@ static const opcua_byte_t s_str_KeyValuePair[] = "KeyValuePair";
 static const opcua_byte_t s_str_RationalNumberType[] = "RationalNumberType";
 static const opcua_byte_t s_str_Numerator[] = "Numerator";
 static const opcua_byte_t s_str_Denominator[] = "Denominator";
+static const opcua_byte_t s_str_Range[] = "Range";
 static const opcua_byte_t s_str_Argument[] = "Argument";
 static const opcua_byte_t s_str_HasEncoding[] = "HasEncoding";
 static const opcua_byte_t s_str_DataTypeEncodingType[] = "DataTypeEncodingType";
@@ -674,6 +676,9 @@ static const mu_reference_t s_type_folder_data_refs[] = {
 #ifdef MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER}}, true},
 #endif
+#ifdef MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
+    {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE}}, true},
+#endif
     {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {61}}, true}};
 
 static const mu_reference_t s_type_folder_reference_refs[] = {
@@ -966,6 +971,9 @@ static const mu_reference_t s_structure_refs[] = {
      {0, MU_NODEID_NUMERIC, {MU_NODEID_RATIONALNUMBER}},
      true}, /* Structure -> RationalNumber (CU 2423) */
 #endif
+#if MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
+    {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE}}, true}, /* Structure -> Range (CU 3214) */
+#endif
 #if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
     {{0, MU_NODEID_NUMERIC, {45}},
      {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}},
@@ -992,6 +1000,10 @@ static const mu_reference_t s_rational_number_refs[] = {
 static const mu_reference_t s_rational_number_prop_refs[] = {
     {{0, MU_NODEID_NUMERIC, {37}}, {0, MU_NODEID_NUMERIC, {78}}, true},  /* HasModellingRule -> Mandatory */
     {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {68}}, true}}; /* HasTypeDefinition -> PropertyType */
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
+static const mu_reference_t s_range_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE_DEFAULT_BINARY}}, true}};
 #endif
 
 #ifdef MUC_OPCUA_CU_BASE_INFO_CURRENCY
@@ -3205,6 +3217,26 @@ static const mu_node_t s_base_nodes[] = {
      NULL,
      .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
     {{0, MU_NODEID_NUMERIC, {876}},
+     MU_NODECLASS_OBJECT,
+     {14, s_str_Default_Binary},
+     {14, s_str_Default_Binary},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE
+    /* OPC-10000-7 CU 3214: Range (884), subtype of Structure (22), with its
+       Default Binary encoding Object (886). Sorted between 876 and 894. */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE}},
+     MU_NODECLASS_DATATYPE,
+     {5, s_str_Range},
+     {5, s_str_Range},
+     s_range_refs,
+     sizeof(s_range_refs) / sizeof(s_range_refs[0]),
+     NULL,
+     .type_definition = {0}},
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_RANGE_DEFAULT_BINARY}},
      MU_NODECLASS_OBJECT,
      {14, s_str_Default_Binary},
      {14, s_str_Default_Binary},

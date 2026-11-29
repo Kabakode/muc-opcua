@@ -40,6 +40,7 @@ Backing test column: comma-separated ctest names (as registered).
 | Base Info KeyValuePair |  | full | test_profile_surface |
 | Base Info Base Types |  | embedded, standard, full | test_profile_surface |
 | Base Info ServerType |  | embedded, standard, full | test_type_system |
+| Base Info Range DataType |  | full | test_profile_surface |
 | Base Info Type Information |  | embedded, standard, full | test_claim_map |
 | Core 2022 Server Facet: Subscription Basic | OPC-10000-4 §5.12/5.13 | micro, embedded, standard, full | test_subscriptions, test_subscriptions_errors |
 | Core 2022 Server Facet | OPC-10000-7 | embedded, standard, full | test_subscriptions_capacity, test_subscription_deadband, test_subscription_publish |
