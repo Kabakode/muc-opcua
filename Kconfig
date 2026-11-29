@@ -3850,6 +3850,16 @@ menuconfig MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
 
 if MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
 
+config MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER
+	bool "CU: Base Info Rational Number"
+	depends on MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
+	default y if MUC_OPCUA_INTERN_PROFILE_FULL_EVERYTHING_ENABLED_GENEROUS_CAPACITIES
+	help
+	  Implementation state: claimed.
+	  OPC item: CU 2423:Base Info Rational Number.
+	  Backing tests: test_type_system.
+	  Notes: Exposes the RationalNumberType and RationalNumber, all their supertypes and for the DataType the Encoding Objects in the AddressSpace.
+
 config MUC_OPCUA_CU_BASE_INFO_NORMALIZEDSTRING
 	bool "CU: Base Info NormalizedString DataType"
 	depends on MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
@@ -3919,12 +3929,6 @@ config MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
 	  OPC item: CU 5801:Base Info Type Information.
 	  Backing tests: test_claim_map.
 	  Notes: For each Object provided in the AddressSpace of the Server the ObjectType of the Object shall be provided in the AddressSpace of the Server. For each Variable provided in the AddressSpace of the Server the VariableType and the DataType of the Variable shall be provided in the AddressSpace of the Server. For each Value provided by the Server, which can be a subtype of the one defined in the Variable, the DataType of the Value shall be provided in the AddressSpace of the Server. For each Method Argument provided by the Server the DataType of the Value shall be provided in the AddressSpace of the Server. For each Structure DataType provided by the Server, each DataType used in the Structure shall be provided in the AddressSpace of the Server. For each Reference provided in the AddressSpace of the Server the ReferenceType shall be provided in the AddressSpace of the Server. For each ObjectType, VariableType, ReferenceType, and DataType provided in the AddressSpace of the Server the direct supertype shall be provided in the AddressSpace of the Server. This requires that all supertypes shall be provided in the AddressSpace. For each DataType having encoding information (Structured DataTypes) the Encoding Objects shall be provided in the AddressSpace of the Server. For each VariableType and ObjectType provided in the AddressSpace of the Server, all InstanceDeclarations shall be provided in the AddressSpace of the Server, even if they are optional and not used in any instance of the Server. For each VariableType, ObjectType and DataType all Methods, Objects and Variables that are referenced with a hierarchical Reference either from the VariableType, ObjectType or DataType or an InstanceDeclaration of the ObjectType or VariableType, either directly or indirectly, shall be provided in the AddressSpace of the Server. For all Events provided by the Server, the EventType shall be provided in the AddressSpace of the Server.
-
-# Base Info Rational Number (opc_cu_2423)
-#   Implementation state: documented -- visible but not selectable.
-#   Detail: CU 2423:Base Info Rational Number.
-#   Notes: Exposes the RationalNumberType and RationalNumber, all their supertypes and for the DataType the Encoding Objects in the AddressSpace.
-comment "Base Info Rational Number (DOCUMENTED)"
 
 # Base Info Date DataTypes (opc_cu_2483)
 #   Implementation state: documented -- visible but not selectable.
