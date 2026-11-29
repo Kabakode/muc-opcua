@@ -72,6 +72,7 @@ static const opcua_byte_t s_str_DefaultInstanceBrowseName[] = "DefaultInstanceBr
 #endif
 #if MUC_OPCUA_CU_BASE_INFO_LOCALTIME || defined(MUC_OPCUA_CU_BASE_INFO_CURRENCY) ||                                    \
     MUC_OPCUA_CU_BASE_INFO_ARGUMENT_TYPE || MUC_OPCUA_CU_BASE_INFO_BASE_TYPES || MUC_OPCUA_CU_BASE_INFO_SERVERTYPE ||  \
+    defined(MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR) ||                                                                    \
     (MUC_OPCUA_CU_USER_TOKEN_JWT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION)
 static const opcua_byte_t s_str_Default_Binary[] = "Default Binary";
 #endif
@@ -241,6 +242,7 @@ static const opcua_byte_t s_str_NormalizedString[] = "NormalizedString";
 static const opcua_byte_t s_str_DecimalString[] = "DecimalString";
 static const opcua_byte_t s_str_BitFieldMaskDataType[] = "BitFieldMaskDataType";
 static const opcua_byte_t s_str_RationalNumber[] = "RationalNumber";
+static const opcua_byte_t s_str_KeyValuePair[] = "KeyValuePair";
 static const opcua_byte_t s_str_Argument[] = "Argument";
 static const opcua_byte_t s_str_HasEncoding[] = "HasEncoding";
 static const opcua_byte_t s_str_DataTypeEncodingType[] = "DataTypeEncodingType";
@@ -660,6 +662,9 @@ static const mu_reference_t s_type_folder_data_refs[] = {
 #ifdef MUC_OPCUA_CU_BASE_INFO_DECIMALSTRING
     {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_DECIMALSTRING}}, true},
 #endif
+#ifdef MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
+    {{0, MU_NODEID_NUMERIC, {35}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}}, true},
+#endif
     {{0, MU_NODEID_NUMERIC, {40}}, {0, MU_NODEID_NUMERIC, {61}}, true}};
 
 static const mu_reference_t s_type_folder_reference_refs[] = {
@@ -950,12 +955,21 @@ static const mu_reference_t s_structure_refs[] = {
 #if MUC_OPCUA_CU_BASE_INFO_DATATYPES
     {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {18806}}, true}, /* Structure -> RationalNumber */
 #endif
+#if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
+    {{0, MU_NODEID_NUMERIC, {45}},
+     {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}},
+     true}, /* Structure -> KeyValuePair (CU 2485) */
+#endif
 };
 #endif
 
 #if MUC_OPCUA_CU_BASE_INFO_LOCALTIME
 static const mu_reference_t s_time_zone_data_type_refs[] = {
     {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {8917}}, true}};
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
+static const mu_reference_t s_key_value_pair_refs[] = {
+    {{0, MU_NODEID_NUMERIC, {38}}, {0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR_DEFAULT_BINARY}}, true}};
 #endif
 
 #ifdef MUC_OPCUA_CU_BASE_INFO_CURRENCY
@@ -6863,6 +6877,27 @@ static const mu_node_t s_base_nodes[] = {
 /* spec 090 (CU 5801 fix): ServerType.UrisVersion(15003)/VersionTime(20998)
    removed -- see the s_str_ConformanceUnits comment above for the
    grounded rationale (Optional property owned by unimplemented CU 3994). */
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
+    /* OPC-10000-7 CU 2485: KeyValuePair (14533), subtype of Structure (22), with
+       its Default Binary encoding Object (14846). Sorted between
+       MaxByteStringLength(12910) and UserCertificateType(15017). */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR}},
+     MU_NODECLASS_DATATYPE,
+     {11, s_str_KeyValuePair},
+     {11, s_str_KeyValuePair},
+     s_key_value_pair_refs,
+     sizeof(s_key_value_pair_refs) / sizeof(s_key_value_pair_refs[0]),
+     NULL,
+     .type_definition = {0}},
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_KEYVALUEPAIR_DEFAULT_BINARY}},
+     MU_NODECLASS_OBJECT,
+     {14, s_str_Default_Binary},
+     {14, s_str_Default_Binary},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0, MU_NODEID_NUMERIC, {76}}},
 #endif
 #if MUC_OPCUA_CU_CERTIFICATE_MANAGEMENT && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
     {{0, MU_NODEID_NUMERIC, {15017}},
