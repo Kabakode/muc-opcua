@@ -3900,6 +3900,16 @@ config MUC_OPCUA_CU_BASE_INFO_KEYVALUEPAIR
 	  Backing tests: test_profile_surface.
 	  Notes: Standard OPC UA DataType automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required.
 
+config MUC_OPCUA_CU_BASE_INFO_ASSOCIATEDWITH
+	bool "CU: Base Info AssociatedWith"
+	depends on MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
+	default y if MUC_OPCUA_INTERN_PROFILE_FULL_EVERYTHING_ENABLED_GENEROUS_CAPACITIES
+	help
+	  Implementation state: claimed.
+	  OPC item: CU 2491:Base Info AssociatedWith.
+	  Backing tests: test_profile_surface.
+	  Notes: Standard OPC UA defining type/reference automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required.
+
 config MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER
 	bool "CU: Base Info ContentFilter"
 	depends on MUC_OPCUA_FACET_EXPOSES_TYPE_SYSTEM_SERVER
@@ -3961,12 +3971,6 @@ comment "Base Info Date DataTypes (DOCUMENTED)"
 #   Detail: CU 2490:Base Info Subvariables of Structures.
 #   Notes: Standard OPC UA defining type/reference automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required.
 comment "Base Info Subvariables of Structures (DOCUMENTED)"
-
-# Base Info AssociatedWith (opc_cu_2491)
-#   Implementation state: documented -- visible but not selectable.
-#   Detail: CU 2491:Base Info AssociatedWith.
-#   Notes: Standard OPC UA defining type/reference automatically exposed through the type system (see opc_cu_base_info_datatypes / opc_cu_base_info_base_types). No dedicated CU implementation file is required.
-comment "Base Info AssociatedWith (DOCUMENTED)"
 
 # Base Info EUInformation (opc_cu_2500)
 #   Implementation state: documented -- visible but not selectable.

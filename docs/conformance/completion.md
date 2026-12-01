@@ -16,7 +16,7 @@ yet reconciled to individual OPC CU ids count as not-implemented — see the
 reconciliation note below.
 
 - Distinct Server CUs: **525** (required 179, optional 346)
-- Reconciled as implemented: **required 20/179**, **optional 95/346**
+- Reconciled as implemented: **required 20/179**, **optional 96/346**
 
 ### Per Server profile / facet
 
@@ -29,14 +29,14 @@ reconciliation note below.
 | 1026 | Global Service Authorization Request Server Facet | 0/1 | 0/0 |
 | 1027 | Global Service KeyCredential Pull Facet | 0/1 | 0/0 |
 | 1029 | GDS AliasName Server Facet | 0/5 | 0/5 |
-| 1219 | Exposes Type System Server Facet | 4/8 | 7/38 |
+| 1219 | Exposes Type System Server Facet | 4/8 | 8/38 |
 | 1322 | Core 2022 Server Facet | 8/17 | 17/27 |
 | 1324 | Standard DataChange Subscription 2022 Server Facet | 1/16 | 0/1 |
 | 1328 | Auditing 2022 Server Facet | 2/18 | 0/12 |
-| 1329 | Node Management 2022 Server Facet | 4/15 | 7/39 |
+| 1329 | Node Management 2022 Server Facet | 4/15 | 8/39 |
 | 1330 | Nano Embedded Device 2022 Server Profile | 8/22 | 17/29 |
-| 1332 | Embedded 2022 UA Server Profile | 13/51 | 23/68 |
-| 1333 | Standard 2022 UA Server Profile | 14/55 | 23/68 |
+| 1332 | Embedded 2022 UA Server Profile | 13/51 | 24/68 |
+| 1333 | Standard 2022 UA Server Profile | 14/55 | 24/68 |
 | 1343 | Global Discovery Server 2022 Profile | 9/41 | 17/28 |
 | 1344 | Global Discovery and Certificate Mgmt 2022 Server | 10/52 | 17/42 |
 | 1346 | A & E Wrapper 2022 Facet | 1/18 | 0/0 |
@@ -108,8 +108,8 @@ reconciliation note below.
 | 2255 | Micro Embedded Device 2022 Server Profile | 9/32 | 17/30 |
 | 2266 | Nano Embedded Device 2025 Server Profile | 8/20 | 17/28 |
 | 2267 | Micro Embedded Device 2025 Server Profile | 9/32 | 17/30 |
-| 2268 | Embedded 2025 UA Server Profile | 12/50 | 24/69 |
-| 2269 | Standard 2025 UA Server Profile | 13/54 | 24/69 |
+| 2268 | Embedded 2025 UA Server Profile | 12/50 | 25/69 |
+| 2269 | Standard 2025 UA Server Profile | 13/54 | 25/69 |
 | 2322 | AliasName Configuration Facet | 0/4 | 0/5 |
 | 2323 | AliasName Server PubSub Publisher Facet | 0/4 | 0/4 |
 
@@ -263,7 +263,7 @@ Optional CUs:
 ## Profile Embedded 2025 UA Server Profile
 
 - Required CUs implemented: **12/50**
-- Optional CUs implemented: **24/69**
+- Optional CUs implemented: **25/69**
 
 Required CUs:
 
@@ -330,6 +330,7 @@ Optional CUs:
 - [x] `opc_cu_2482` Base Info DecimalString DataType
 - [x] `opc_cu_2484` Base Info BitFieldMaskDataType
 - [x] `opc_cu_2485` Base Info KeyValuePair
+- [x] `opc_cu_2491` Base Info AssociatedWith
 - [x] `opc_cu_2536` Base Info ContentFilter
 - [x] `opc_cu_2711` Base Info Selection List
 - [x] `opc_cu_2936` Attribute Write StatusCode & Timestamp
@@ -349,7 +350,6 @@ Optional CUs:
 - [ ] `opc_cu_2479` Time Sync – IEEE 1588 (PTP)
 - [ ] `opc_cu_2480` Time Sync – IEEE 802.1AS
 - [ ] `opc_cu_2490` Base Info Subvariables of Structures
-- [ ] `opc_cu_2491` Base Info AssociatedWith
 - [ ] `opc_cu_2500` Base Info EUInformation
 - [ ] `opc_cu_2512` Base Info OrderedList
 - [ ] `opc_cu_2513` Base Info Audio Type
@@ -393,7 +393,7 @@ Optional CUs:
 ## Profile Standard 2025 UA Server Profile
 
 - Required CUs implemented: **13/54**
-- Optional CUs implemented: **24/69**
+- Optional CUs implemented: **25/69**
 
 Required CUs:
 
@@ -464,6 +464,7 @@ Optional CUs:
 - [x] `opc_cu_2482` Base Info DecimalString DataType
 - [x] `opc_cu_2484` Base Info BitFieldMaskDataType
 - [x] `opc_cu_2485` Base Info KeyValuePair
+- [x] `opc_cu_2491` Base Info AssociatedWith
 - [x] `opc_cu_2536` Base Info ContentFilter
 - [x] `opc_cu_2711` Base Info Selection List
 - [x] `opc_cu_2936` Attribute Write StatusCode & Timestamp
@@ -483,7 +484,6 @@ Optional CUs:
 - [ ] `opc_cu_2479` Time Sync – IEEE 1588 (PTP)
 - [ ] `opc_cu_2480` Time Sync – IEEE 802.1AS
 - [ ] `opc_cu_2490` Base Info Subvariables of Structures
-- [ ] `opc_cu_2491` Base Info AssociatedWith
 - [ ] `opc_cu_2500` Base Info EUInformation
 - [ ] `opc_cu_2512` Base Info OrderedList
 - [ ] `opc_cu_2513` Base Info Audio Type
@@ -530,7 +530,7 @@ Facet CU membership uses direct `included_conformance_units`
 (sub-facet CUs are counted where the snapshot expands them).
 
 - **GDS AliasName Server Facet** (`opc_facet_1029`): required 0/5, optional 0/5
-- **Exposes Type System Server Facet** (`opc_facet_1219`): required 3/7, optional 8/39
+- **Exposes Type System Server Facet** (`opc_facet_1219`): required 3/7, optional 9/39
 - **Core 2022 Server Facet** (`opc_facet_1322`): required 8/18, optional 17/26
 - **Standard DataChange Subscription 2022 Server Facet** (`opc_facet_1324`): required 1/16, optional 0/1
 - **Global Certificate Management Server Facet** (`opc_facet_1631`): required 0/1, optional 0/0

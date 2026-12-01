@@ -248,6 +248,7 @@ static const opcua_byte_t s_str_RationalNumberType[] = "RationalNumberType";
 static const opcua_byte_t s_str_Numerator[] = "Numerator";
 static const opcua_byte_t s_str_Denominator[] = "Denominator";
 static const opcua_byte_t s_str_Range[] = "Range";
+static const opcua_byte_t s_str_AssociatedWith[] = "AssociatedWith";
 static const opcua_byte_t s_str_ContentFilter[] = "ContentFilter";
 static const opcua_byte_t s_str_Argument[] = "Argument";
 static const opcua_byte_t s_str_HasEncoding[] = "HasEncoding";
@@ -705,7 +706,12 @@ static const mu_reference_t s_nonhierarchical_refs[] = {
 #endif
 #if MUC_OPCUA_CU_ADDRESS_SPACE_ADDIN_REFERENCE
     /* OPC-10000-5 §11.21, OPC-10000-7 CU 2446: HasAddIn (17604) subtype. */
-    {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {17604}}, true}
+    {{0, MU_NODEID_NUMERIC, {45}}, {0, MU_NODEID_NUMERIC, {17604}}, true},
+#endif
+#if MUC_OPCUA_CU_BASE_INFO_ASSOCIATEDWITH
+    {{0, MU_NODEID_NUMERIC, {45}},
+     {0, MU_NODEID_NUMERIC, {MU_NODEID_ASSOCIATEDWITH}},
+     true}, /* HasSubtype -> AssociatedWith (CU 2491) */
 #endif
 };
 
@@ -7751,6 +7757,18 @@ static const mu_node_t s_base_nodes[] = {
      &s_max_monitored_items_per_subscription_value,
      .type_definition = {0, MU_NODEID_NUMERIC, {68}}},
 #endif
+#if MUC_OPCUA_CU_BASE_INFO_ASSOCIATEDWITH
+    /* OPC-10000-7 CU 2491: AssociatedWith ReferenceType (24137), subtype of
+     * NonHierarchicalReferences (32). Sorted between 24104 and 31770. */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_ASSOCIATEDWITH}},
+     MU_NODECLASS_REFERENCETYPE,
+     {14, s_str_AssociatedWith},
+     {14, s_str_AssociatedWith},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0}},
+#endif
 #if MUC_OPCUA_CU_BASE_INFO_SERVERTYPE && MUC_OPCUA_CU_BASE_INFO_TYPE_INFORMATION
     /* spec 085 (CU 5801) Task 4: ServerCapabilitiesType.
        MaxMonitoredItemsQueueSize(31770, Optional Property) -- distinct NodeId
@@ -8288,6 +8306,18 @@ static const mu_node_t s_base_nodes[] = {
      0,
      &s_max_monitored_items_per_subscription_value,
      .type_definition = {0}},
+#if MUC_OPCUA_CU_BASE_INFO_ASSOCIATEDWITH
+    /* OPC-10000-7 CU 2491: AssociatedWith ReferenceType (24137), subtype of
+     * NonHierarchicalReferences (32). Sorted between 24104 and 31770. */
+    {{0, MU_NODEID_NUMERIC, {MU_NODEID_ASSOCIATEDWITH}},
+     MU_NODECLASS_REFERENCETYPE,
+     {14, s_str_AssociatedWith},
+     {14, s_str_AssociatedWith},
+     NULL,
+     0,
+     NULL,
+     .type_definition = {0}},
+#endif
     {{0, MU_NODEID_NUMERIC, {31916}},
      MU_NODECLASS_VARIABLE,
      {26, s_str_MaxMonitoredItemsQueueSize},

@@ -29,6 +29,7 @@
 | C-2423 | RationalNumber CU: RationalNumberType (17709) + Numerator/Denominator properties (17712/17713) + RationalNumber DataType (18806) + Default Binary (18815) under `MUC_OPCUA_CU_BASE_INFO_RATIONAL_NUMBER` | Symbol renamed `OPC_CU_2423`; nodes in sorted slots after 17708 and after 18073; BaseObjectType/ObjectTypes-folder/Structure/DataTypes-folder refs; `test_type_system` asserts nodes + refs. |
 | C-3214 | Range DataType node (884) + Default Binary encoding Object (886) under `MUC_OPCUA_CU_BASE_INFO_RANGE_DATATYPE` | Sorted slot between 876 and 894; Structure HasSubtype + DataTypes-folder refs + HasEncoding ref to 886; `test_profile_surface` asserts both nodes. |
 | C-2536 | ContentFilter DataType node (586) + Default Binary encoding Object (588) under `MUC_OPCUA_CU_BASE_INFO_CONTENTFILTER` | Sorted slot between 346 and 851; Structure HasSubtype + DataTypes-folder refs + HasEncoding ref to 588; `test_profile_surface` asserts both nodes. |
+| C-2491 | AssociatedWith ReferenceType node (24137) under `MUC_OPCUA_CU_BASE_INFO_ASSOCIATEDWITH` | Subtype of NonHierarchicalReferences (32) in both node tables (sorted between 24104 and 31770 / 31916); `test_profile_surface` asserts the node. |
 
 ## State
 
