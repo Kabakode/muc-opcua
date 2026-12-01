@@ -38,6 +38,8 @@ Backing test column: comma-separated ctest names (as registered).
 | Base Info DecimalString DataType |  | full | test_type_system |
 | Base Info BitFieldMaskDataType |  | full | test_profile_surface |
 | Base Info KeyValuePair |  | full | test_profile_surface |
+| Base Info AssociatedWith |  | full | test_profile_surface |
+| Base Info ContentFilter |  | full | test_profile_surface |
 | Base Info Base Types |  | embedded, standard, full | test_profile_surface |
 | Base Info ServerType |  | embedded, standard, full | test_type_system |
 | Base Info Range DataType |  | full | test_profile_surface |

@@ -194,6 +194,9 @@
 #define MU_NODEID_RATIONALNUMBER_DEFAULT_BINARY 18815  /* RationalNumber Default Binary encoding */
 #define MU_NODEID_RANGE 884                            /* Range DataType, OPC-10000-5 §12.2.4 */
 #define MU_NODEID_RANGE_DEFAULT_BINARY 886             /* Range Default Binary encoding */
+#define MU_NODEID_ASSOCIATEDWITH 24137                 /* AssociatedWith ReferenceType, OPC-10000-7 CU 2491 */
+#define MU_NODEID_CONTENTFILTER 586                    /* ContentFilter DataType, OPC-10000-5 */
+#define MU_NODEID_CONTENTFILTER_DEFAULT_BINARY 588     /* ContentFilter Default Binary encoding */
 
 /* T002 lookup outcome (OPC-10000-5 via opc-ua-reference MCP, 2026-07).
  * The following instance-declaration / folder NodeIds are NOT numerically
